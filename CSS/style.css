@@ -1,0 +1,551 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* =================================
+   BACKGROUND IMAGE
+================================= */
+body {
+  background-image: url("./assests/bg3.jpg");
+  background-size: cover;        
+  background-position: center;   
+  background-repeat: no-repeat;
+  background-attachment: fixed;  
+}
+/* =================================
+   COLOUR SYSTEM
+================================= */
+
+:root {
+    --navy: #263D35;
+    --teal: #8EAD9B;
+    --ivory: #F8F6F0;
+    --coral: #D98260;
+    --mint: #E5EDE6;
+    --white: #FFFFFF;
+    --text: #303B35;
+    --muted: #68766D;
+}
+
+/* =================================
+   RESET & GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    background-color: var(--ivory);
+    background-image:
+        linear-gradient(
+            rgba(245, 240, 229, 0.15),
+            rgba(245, 240, 229, 0.15)
+        ),
+        url("../assets/bg3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+#navbar {
+    background: var(--navy);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 20px #172A3A18;
+}
+
+.logo {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--teal);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    position: relative;
+    color: #DCE7ED;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background: var(--coral);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: calc(100% - 28px);
+}
+
+.nav-links a.active {
+    color: white;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 0 80px;
+}
+
+.container {
+    max-width: 850px;
+    margin-left: 16%;
+    margin-right: auto;
+}
+
+/* =================================
+   PAGE HEADING
+================================= */
+
+.page-heading {
+    margin-bottom: 38px;
+    animation: fadeUp 0.8s ease both;
+}
+
+.eyebrow {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 2.5px;
+}
+
+.page-heading h1 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--navy);
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    margin: 12px 0;
+    font-weight: 750;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 650px;
+}
+
+/* =================================
+   SURVEY GRID
+================================= */
+
+.survey-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* =================================
+   PROBLEM GRID
+================================= */
+
+.problem-grid {
+    display: block;
+    column-count: 2;
+    column-gap: 25px;
+}
+
+.problem-card {
+    display: inline-block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 25px;
+    break-inside: avoid;
+    vertical-align: top;
+}
+
+/* =================================
+   CARDS
+================================= */
+
+.content-card,
+.problem-card,
+.suggestion-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #E5E9E6;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #172A3A08;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.content-card,
+.problem-card {
+    padding: 30px;
+}
+
+.survey-grid .content-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-card:hover,
+.problem-card:hover,
+.suggestion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* =================================
+   CARD NUMBER
+================================= */
+
+.number {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--navy);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 17px;
+}
+
+/* =================================
+   CARD CONTENT
+================================= */
+
+.content-card h2,
+.problem-card h2 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.content-card p,
+.problem-card p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+/* The Problem heading */
+
+.problem-card > h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--coral);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 12px 0 8px;
+}
+
+/* =================================
+   RESPONSE BOX
+================================= */
+
+.response-box {
+    background: var(--mint);
+    padding: 15px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.response-box strong {
+    font-size: 34px;
+    color: var(--navy);
+}
+
+.response-box span {
+    color: var(--navy);
+    font-size: 14px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.primary-btn,
+.toggle-btn {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    background: var(--navy);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover,
+.toggle-btn:hover {
+    background: var(--coral);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px #172A3A25;
+}
+
+/* =================================
+   SOLUTION CONTENT
+================================= */
+
+.reveal-content {
+    margin-top: 18px;
+    padding: 18px;
+    background: var(--mint);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    animation: expandContent 0.4s ease;
+}
+
+.reveal-content h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.reveal-content p {
+    color: var(--text);
+    margin-bottom: 0;
+}
+
+.reveal-content ul {
+    padding-left: 22px;
+}
+
+.reveal-content li {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =================================
+   SUGGESTIONS
+================================= */
+
+.suggestion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 850px;
+}
+
+.suggestion-card {
+    padding: 24px 28px;
+    border-radius: 15px;
+}
+
+.suggestion-card .number {
+    display: block;
+    width: fit-content;
+    background: transparent;
+    padding: 0;
+    color: var(--coral);
+}
+
+.suggestion-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    color: var(--navy);
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+}
+
+.suggestion-btn .arrow {
+    color: var(--coral);
+    transition: transform 0.3s ease;
+}
+
+.suggestion-btn[aria-expanded="true"] .arrow {
+    transform: rotate(180deg);
+}
+
+/* =================================
+   CLOSING NOTE
+================================= */
+
+.closing-note {
+    margin-top: 28px;
+    padding: 22px;
+    background: var(--mint);
+    border-radius: 12px;
+    color: var(--navy);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background: var(--navy);
+    color: #DCE7ED;
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes expandContent {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    #navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 4px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .container {
+        width: 92%;
+        padding-top: 40px;
+    }
+
+    .survey-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-grid {
+        column-count: 1;
+    }
+
+    .content-card,
+    .problem-card {
+        padding: 23px;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
