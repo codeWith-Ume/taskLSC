@@ -1,16 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
 
-/* =================================
-   BACKGROUND IMAGE
-================================= */
-body {
-  background-image: url("./assests/bg3.jpg");
-  background-size: cover;        
-  background-position: center;   
-  background-repeat: no-repeat;
-  background-attachment: fixed;  
-}
+
 /* =================================
    COLOUR SYSTEM
 ================================= */
